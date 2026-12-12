@@ -24,3 +24,14 @@ Rules:
 4. ∀x ∀y (Brother(x, y) → Brother(y, x))
 5. ∀x ∀y ∀z ((Brother(x, y) ∧ Father(y, z)) → Uncle(x, z))
 
+--- Robotics Club ---
+Facts:
+6. ClubMember(Ali)
+6. ClubMember(Sara)
+7. Works(Ali, Drone)
+7. Works(Sara, Chatbot)
+
+Rules:
+8. ∀x (Works(x, Chatbot) → Knows(x, Python))
+9. ∀x (Works(x, Drone) → Knows(x, C++))
+10. ∀x ∀z ((Uncle(x, z) ∧ ClubMember(z)) → Sponsor(x))
