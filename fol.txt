@@ -11,3 +11,16 @@ ClubMember(x): x is a member of the robotics club
 Works(x, y): x works on project y
 Knows(x, y): x knows programming language y
 Sponsor(x): x is a sponsor of the club
+
+--- Family Relations ---
+Facts:
+1. Father(Mahmoud, Hassan)
+1. Father(Mahmoud, Karim)
+2. Father(Hassan, Ali)
+2. Father(Karim, Sara)
+3. Brother(Hassan, Karim)
+
+Rules:
+4. ∀x ∀y (Brother(x, y) → Brother(y, x))
+5. ∀x ∀y ∀z ((Brother(x, y) ∧ Father(y, z)) → Uncle(x, z))
+
