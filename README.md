@@ -2,7 +2,6 @@
 
 **Cairo University – Faculty of Computers and Artificial Intelligence**
 **Course:** AI-311 – Intro to Logic (2026–2027)
-**Due date:** December 18, 11:59 PM (no late submission)
 
 This project solves two logic puzzles by representing them formally and letting
 inference algorithms, not manual reasoning, derive the answers.
@@ -24,10 +23,10 @@ inference algorithms, not manual reasoning, derive the answers.
 ├── prop.txt                  # Puzzle 1 knowledge base (facts, rules, CNF clauses)
 ├── fol.txt                   # Puzzle 2 knowledge base (facts and rules in FOL)
 ├── puzzle1.ipynb             # Puzzle 1: KB loading, inference, answers
-└── 20242045_20242255_20242305_20242394_ID5_GroupNumber.ipynb   # Final merged notebook for submission
+└── 20242045_20242255_20242305_20242394_20242351.ipynb   # Final merged notebook for submission
 ```
 
-> The final notebook must be named `20242045_20242255_20242305_20242394_ID5_GroupNumber.ipynb`
+> The final notebook must be named `20242045_20242255_20242305_20242394_20242351.ipynb`
 > using the five members' real IDs and the group number.
 
 ---
@@ -136,7 +135,7 @@ notebook, then run **Kernel → Restart & Run All**. All answers appear in the c
 | 1 | _(Ashraf Abd El-azeem / 20242045)_ | Puzzle 2: Registration KB in FOL |
 | 2 | _(Mazen Soudy / 20242255)_ | Puzzle 1: inference (Model Checking, Resolution), answering the four questions, testing |
 | 3 | _(Mahmoud Ebrahim / 20242305)_ | Puzzle 2: FOL inference engine, integration, final notebook |
-| 4 | _(Menna Mahmoud / ID)_ | Puzzle 2: Family and Robotics Club KB in FOL |
+| 4 | _(Menna Tullah Mahmoud / 20242351)_ | Puzzle 2: Family and Robotics Club KB in FOL |
 | 5 | _(Yasmeen Sherif / 20242394)_ | Puzzle 1: propositional modeling, CNF conversion, prop.txt, KB in Python |
 
 
@@ -144,7 +143,7 @@ notebook, then run **Kernel → Restart & Run All**. All answers appear in the c
 
 ## Delivery Checklist
 
-- [ ] Final notebook named `20242045_20242255_20242305_20242394_ID5_GroupNumber.ipynb`
+- [ ] Final notebook named `20242045_20242255_20242305_20242394_20242351.ipynb`
 - [ ] `prop.txt` and `fol.txt` included in the submission folder
 - [ ] Logic type stated and all KB rules listed
 - [ ] Facts and rules clearly identified in both text files and in the code
