@@ -1,0 +1,159 @@
+PUZZLE 1 - THE CAKE THIEF ON KNIGHTS AND KNAVES ISLAND
+Logical Representation: Propositional Logic
+
+1. Variables:
+K_x  : Inhabitant x is a Knight.
+~K_x : Inhabitant x is a Knave.
+C_x  : Inhabitant x ate the cake.
+~C_x : Inhabitant x did not eat the cake.
+Where x is one of: O = Omar, S = Salma, Y = Youssef, L = Laila, N = Nour
+
+
+2. Facts:
+The following statements were made by the inhabitants:
+F1 - Omar: "Either Salma or I ate the cake."
+F2 - Salma: "Nour did not eat the cake."
+F3 - Youssef: "Omar is a Knight."
+F4 - Laila: "Either I ate the cake or Salma is a Knight."
+F5 - Nour: "Youssef and Laila are not both Knights."
+
+
+3. Rules:
+R1: Every inhabitant must be either a Knight or a Knave, but not both.
+R2: Exactly one of the five inhabitants ate the cake.
+R3: The inhabitant who ate the cake must be a Knave.
+R4: A Knight's statement is always true, and a Knave's statement is always false.
+
+
+4. Rules Translation:
+R1 - Every inhabitant must be either a Knight or a Knave, but not both.
+A Knave is represented by the negation of the Knight variable. Therefore,
+each inhabitant is represented by either K_x or ~K_x. This condition is
+implicit in the variable representation and does not require additional
+CNF clauses.
+
+R2 - Exactly one one of the five inhabitants ate the cake
+At least one inhabitant ate the cake:
+C_O OR C_S OR C_Y OR C_L OR C_N
+
+At most one inhabitant ate the cake:
+~C_O OR ~C_S
+~C_O OR ~C_Y
+~C_O OR ~C_L
+~C_O OR ~C_N
+~C_S OR ~C_Y
+~C_S OR ~C_L
+~C_S OR ~C_N
+~C_Y OR ~C_L
+~C_Y OR ~C_N
+~C_L OR ~C_N
+
+R3 - The inhabitant who ate the cake must be a Knave
+C_O → ~K_O
+C_S → ~K_S
+C_Y → ~K_Y
+C_L → ~K_L
+C_N → ~K_N
+
+R4 - A Knight's statement is always true, and a Knave's statement is always false.
+Let S_x represent the statement made by inhabitant x.
+K_O ↔ S_O
+K_S ↔ S_S
+K_Y ↔ S_Y
+K_L ↔ S_L
+K_N ↔ S_N
+
+
+5. Facts Translation:
+The statements made by the inhabitants are represented as follows:
+F1 - Omar:    S_O = C_O OR C_S
+F2 - Salma:   S_S = ~C_N
+F3 - Youssef: S_Y = K_O
+F4 - Laila:   S_L = C_L OR K_S
+F5 - Nour:    S_N = ~(K_Y AND K_L)
+
+
+6. CNF Translation:
+R1: Already implicit in the variable representation, so no additional
+clauses are required.
+
+R2: Already in CNF.
+
+R3 - The inhabitant who ate the cake must be a Knave
+Using the implication equivalence: P → Q = ~P OR Q
+The resulting clauses are:
+~C_O OR ~K_O
+~C_S OR ~K_S
+~C_Y OR ~K_Y
+~C_L OR ~K_L
+~C_N OR ~K_N
+
+R4 - A Knight's statement is always true, and a Knave's statement is always false
+Using the biconditional equivalence: P ↔ Q = (~P OR Q) AND (P OR ~Q)
+Each statement is substituted with its corresponding formula from the
+Facts Translation.
+
+Omar: K_O ↔ (C_O OR C_S)
+~K_O OR C_O OR C_S
+K_O OR ~C_O
+K_O OR ~C_S
+
+Salma: K_S ↔ ~C_N
+~K_S OR ~C_N
+K_S OR C_N
+
+Youssef: K_Y ↔ K_O
+~K_Y OR K_O
+K_Y OR ~K_O
+
+Laila: K_L ↔ (C_L OR K_S)
+~K_L OR C_L OR K_S
+K_L OR ~C_L
+K_L OR ~K_S
+
+
+Nour: K_N ↔ ~(K_Y AND K_L)
+~K_N OR ~K_Y OR ~K_L
+K_N OR K_Y
+K_N OR K_L
+
+
+
+7. Final CNF Representation:
+The following clauses form the propositional knowledge base. Each line
+represents one clause, and all clauses are connected by AND.
+
+R2 - Exactly one of the five inhabitants ate the cake.
+C_O OR C_S OR C_Y OR C_L OR C_N
+~C_O OR ~C_S
+~C_O OR ~C_Y
+~C_O OR ~C_L
+~C_O OR ~C_N
+~C_S OR ~C_Y
+~C_S OR ~C_L
+~C_S OR ~C_N
+~C_Y OR ~C_L
+~C_Y OR ~C_N
+~C_L OR ~C_N
+
+R3 - The inhabitant who ate the cake must be a Knave
+~C_O OR ~K_O
+~C_S OR ~K_S
+~C_Y OR ~K_Y
+~C_L OR ~K_L
+~C_N OR ~K_N
+
+R4 - A Knight's statement is always true, and a Knave's statement is always false
+~K_O OR C_O OR C_S
+K_O OR ~C_O
+K_O OR ~C_S
+~K_S OR ~C_N
+K_S OR C_N
+~K_Y OR K_O
+K_Y OR ~K_O
+~K_L OR C_L OR K_S
+K_L OR ~C_L
+K_L OR ~K_S
+~K_N OR ~K_Y OR ~K_L
+K_N OR K_Y
+K_N OR K_L
