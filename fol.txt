@@ -33,5 +33,5 @@ Facts:
 
 Rules:
 8. ∀x (Works(x, Chatbot) → Knows(x, Python))
-9. ∀x (Works(x, Drone) → Knows(x, C++))
+9. ∀x (Works(x, Drone) → Knows(x, Cpp))
 10. ∀x ∀z ((Uncle(x, z) ∧ ClubMember(z)) → Sponsor(x))
