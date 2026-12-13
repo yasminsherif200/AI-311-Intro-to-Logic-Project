@@ -1,7 +1,7 @@
-PUZZLE 1 - THE CAKE THIEF ON KNIGHTS AND KNAVES ISLAND
+PUZZLE 1 - The Cake Thief on Knights and Knaves Island 
 Logical Representation: Propositional Logic
 
-1. Variables:
+Variables:
 K_x  : Inhabitant x is a Knight.
 ~K_x : Inhabitant x is a Knave.
 C_x  : Inhabitant x ate the cake.
@@ -9,7 +9,7 @@ C_x  : Inhabitant x ate the cake.
 Where x is one of: O = Omar, S = Salma, Y = Youssef, L = Laila, N = Nour
 
 
-2. Facts:
+Facts:
 The following statements were made by the inhabitants:
 F1 - Omar: "Either Salma or I ate the cake."
 F2 - Salma: "Nour did not eat the cake."
@@ -18,14 +18,14 @@ F4 - Laila: "Either I ate the cake or Salma is a Knight."
 F5 - Nour: "Youssef and Laila are not both Knights."
 
 
-3. Rules:
+Rules:
 R1: Every inhabitant must be either a Knight or a Knave, but not both.
 R2: Exactly one of the five inhabitants ate the cake.
 R3: The inhabitant who ate the cake must be a Knave.
 R4: A Knight's statement is always true, and a Knave's statement is always false.
 
 
-4. Rules Translation:
+Rules Translation:
 R1 - Every inhabitant must be either a Knight or a Knave, but not both.
 A Knave is represented by the negation of the Knight variable. Therefore,
 each inhabitant is represented by either K_x or ~K_x. This condition is
@@ -64,7 +64,7 @@ K_L ↔ S_L
 K_N ↔ S_N
 
 
-5. Facts Translation:
+Facts Translation:
 The statements made by the inhabitants are represented as follows:
 F1 - Omar:    S_O = C_O OR C_S
 F2 - Salma:   S_S = ~C_N
@@ -73,7 +73,7 @@ F4 - Laila:   S_L = C_L OR K_S
 F5 - Nour:    S_N = ~(K_Y AND K_L)
 
 
-6. CNF Translation:
+CNF Translation:
 R1: Already implicit in the variable representation, so no additional
 clauses are required.
 
@@ -119,11 +119,10 @@ K_N OR K_L
 
 
 
-7. Final CNF Representation:
-The following clauses form the propositional knowledge base. Each line
-represents one clause, and all clauses are connected by AND.
+Final CNF Clauses:
+- The following clauses form the propositional knowledge base. Each line represents one clause, and all clauses are connected by AND.
 
-R2 - Exactly one of the five inhabitants ate the cake.
+- R2: Exactly one of the five inhabitants ate the cake.
 C_O OR C_S OR C_Y OR C_L OR C_N
 ~C_O OR ~C_S
 ~C_O OR ~C_Y
@@ -136,14 +135,14 @@ C_O OR C_S OR C_Y OR C_L OR C_N
 ~C_Y OR ~C_N
 ~C_L OR ~C_N
 
-R3 - The inhabitant who ate the cake must be a Knave
+- R3: The inhabitant who ate the cake must be a Knave
 ~C_O OR ~K_O
 ~C_S OR ~K_S
 ~C_Y OR ~K_Y
 ~C_L OR ~K_L
 ~C_N OR ~K_N
 
-R4 - A Knight's statement is always true, and a Knave's statement is always false
+- R4: A Knight's statement is always true, and a Knave's statement is always false
 ~K_O OR C_O OR C_S
 K_O OR ~C_O
 K_O OR ~C_S
