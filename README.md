@@ -136,7 +136,7 @@ notebook, then run **Kernel → Restart & Run All**. All answers appear in the c
 | 2 | _(Mazen Soudy / 20242255)_ | Puzzle 1: inference (Model Checking, Resolution), answering the four questions, testing |
 | 3 | _(Mahmoud Ebrahim / 20242305)_ | Puzzle 2: FOL inference engine, integration, final notebook |
 | 4 | _(Menna Tullah Mahmoud / 20242351)_ | Puzzle 2: Family and Robotics Club KB in FOL |
-| 5 | _(Yasmeen Sherif / 20242394)_ | Puzzle 1: propositional modeling, CNF conversion, prop.txt, KB in Python |
+| 5 | _(Yasmin Sherif / 20242394)_ | Puzzle 1: propositional modeling, CNF conversion, prop.txt, KB in Python |
 
 
 ---
