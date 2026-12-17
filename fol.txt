@@ -1,7 +1,7 @@
 Puzzle 2: The Mahmoud Cousins at the Faculty (First-Order Logic)
 
-Constants: Mahmoud, Hassan, Karim, Ali, Sara, Chatbot, Drone, Python, C++
-Variables: x, y, z
+Constants: Mahmoud, Hassan, Karim, Ali, Sara, Chatbot, Drone, Python, C++, CS101, AI201, MATH201, AI311
+Variables: x, y, z, c1, c2
 
 Predicates:
 Father(x, y): x is the father of y
@@ -11,6 +11,11 @@ ClubMember(x): x is a member of the robotics club
 Works(x, y): x works on project y
 Knows(x, y): x knows programming language y
 Sponsor(x): x is a sponsor of the club
+Prerequisite(c1, c2): course c1 is a prerequisite of course c2
+Student(x): x is a student
+Passed(x, c1): student x passed course c1
+CanRegister(x, c1): student x can register course c1
+EligibleForAdvising(x): student x is eligible for academic advising
 
 --- Family Relations ---
 Facts:
@@ -35,3 +40,24 @@ Rules:
 8. ∀x (Works(x, Chatbot) → Knows(x, Python))
 9. ∀x (Works(x, Drone) → Knows(x, Cpp))
 10. ∀x ∀z ((Uncle(x, z) ∧ ClubMember(z)) → Sponsor(x))
+
+
+
+--- Registration Rules ---
+Facts:
+11. Prerequisite(CS101, AI201)
+11. Prerequisite(AI201 , AI311)
+11. Prerequisite(MATH201 , AI311)
+12. Student(Ali)
+12. Student(Sara)
+13. Passed(Ali, AI201)
+13. Passed(Ali, MATH201)
+13. Passed(Sara, AI201)
+
+Rules:
+14. ∀x ∀c1 ∀c2 ((Student(x) ∧ Passed(x, c2) ∧ Prerequisite(c1, c2)) → Passed(x, c1))
+15. ∀x ((Student(x) ∧ Passed(x, AI201) ∧ Passed(x, MATH201)) → CanRegister(x, AI311))
+16. ∀x ((Student(x) ∧ CanRegister(x, AI311)) → EligibleForAdvising(x))
+
+
+
