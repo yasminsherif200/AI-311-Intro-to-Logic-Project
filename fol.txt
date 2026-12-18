@@ -1,6 +1,6 @@
 Puzzle 2: The Mahmoud Cousins at the Faculty (First-Order Logic)
 
-Constants: Mahmoud, Hassan, Karim, Ali, Sara, Chatbot, Drone, Python, C++, CS101, AI201, MATH201, AI311
+Constants: Mahmoud, Hassan, Karim, Ali, Sara, Chatbot, Drone, Python, Cpp, CS101, AI201, MATH201, AI311
 Variables: x, y, z, c1, c2
 
 Predicates:
